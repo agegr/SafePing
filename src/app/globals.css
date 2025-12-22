@@ -3,87 +3,157 @@
 @tailwind utilities;
 
 :root {
-  --color-safe: #22c55e;
-  --color-danger: #f97316;
-  --color-critical: #ef4444;
-  --color-empty: #e5e7eb;
+  --color-safe: #10B981;
+  --color-danger: #F59E0B;
+  --color-critical: #EF4444;
 }
 
 body {
   font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-  min-height: 100vh;
+  background: #f8fafc;
 }
 
-/* 单元格悬浮效果 */
+/* 单元格样式 */
 .cell-button {
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cell-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: scale(1.08);
+  z-index: 10;
 }
 
 .cell-button:active {
-  transform: translateY(0);
+  transform: scale(1.02);
 }
 
-/* 安全状态渐变 */
+/* 状态颜色 - 更现代的配色 */
 .status-safe {
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
 }
 
 .status-danger {
-  background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
 }
 
 .status-critical {
-  background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
-  animation: pulse-critical 2s infinite;
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+  animation: pulse-critical 2s ease-in-out infinite;
+}
+
+.status-empty {
+  background: transparent;
+  border: 2px dashed #e2e8f0;
+  box-shadow: none;
+}
+
+.status-empty:hover {
+  border-color: #cbd5e1;
+  background: rgba(241, 245, 249, 0.5);
 }
 
 @keyframes pulse-critical {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    box-shadow: 0 2px 16px rgba(239, 68, 68, 0.55);
   }
 }
 
-/* 楼栋标签动画 */
-.building-tab {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+/* 楼栋标签 - 卡片式设计 */
+.building-tabs-container {
+  position: relative;
 }
 
-.building-tab:hover:not(.active) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+.building-tab {
+  transition: all 0.2s ease;
+  position: relative;
 }
 
 .building-tab.active {
-  box-shadow: 0 4px 14px rgba(30, 41, 59, 0.25);
+  background: white;
+  color: #1e293b;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
 }
 
-/* 详情卡片 */
-.detail-card {
-  transition: all 0.2s ease;
+.building-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: white;
 }
 
-.detail-card:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
+/* 表格容器与标签连接 */
+.table-container {
+  border-top-left-radius: 0;
+  margin-top: -1px;
 }
 
-/* 滚动条美化 */
+/* 详情面板状态卡片 */
+.status-banner {
+  transition: all 0.3s ease;
+}
+
+.status-banner-safe {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.05) 100%);
+  border-left: 4px solid #10B981;
+}
+
+.status-banner-danger {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.05) 100%);
+  border-left: 4px solid #F59E0B;
+}
+
+.status-banner-critical {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%);
+  border-left: 4px solid #EF4444;
+}
+
+/* 时间轴 */
+.timeline-item {
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 24px;
+  bottom: -16px;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+/* 滚动条 */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #f1f5f9;
-  border-radius: 3px;
+  background: transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
@@ -95,11 +165,16 @@ body {
   background: #94a3b8;
 }
 
-/* 图例项目 */
-.legend-item {
+/* 仪表盘徽章 */
+.stat-badge {
   transition: transform 0.2s ease;
 }
 
-.legend-item:hover {
-  transform: scale(1.05);
+.stat-badge:hover {
+  transform: translateY(-2px);
+}
+
+/* 斑马纹行 */
+.zebra-row:nth-child(odd) {
+  background: rgba(248, 250, 252, 0.8);
 }
