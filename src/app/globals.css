@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-safe: #22c55e;
+  --color-danger: #f97316;
+  --color-critical: #ef4444;
+  --color-empty: #e5e7eb;
+}
+
+body {
+  font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+}
+
