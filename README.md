@@ -2,6 +2,20 @@
 
 一个基于 Next.js 的住户安全状态查看平台，通过飞书多维表格 API 获取和展示住户报平安信息。
 
+## 演示视频
+
+观看视频了解开发和使用过程：
+
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=SKn2saorGKg)
+
+直接访问：
+https://www.youtube.com/watch?v=SKn2saorGKg
+https://www.bilibili.com/video/BV1c2BrB2EoY/
+
+## 开发文档
+
+视频中演示的开发文档见 [prd.md](prd.md)
+
 ## 功能特性
 
 - **楼栋切换**：支持按楼栋（A 座、B 座等）切换查看
